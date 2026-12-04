@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "Vue.volar",
+    "nefrob.vscode-just-syntax",
+    "mhutchie.git-graph",
+    "rust-lang.rust-analyzer"
+  ]
+}
