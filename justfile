@@ -37,3 +37,19 @@ install:
 # Install VS Code extensions from .vscode/extensions.json
 install-extensions:
     jq -r '.recommendations[]' .vscode/extensions.json | xargs -L 1 code --install-extension
+
+[working-directory: 'api']
+get-migrations-infos:
+    sqlx migrate info
+
+[working-directory: 'api']
+add-migration name:
+    sqlx migrate add -r {{name}}
+
+[working-directory: 'api']
+migrate :
+    sqlx migrate run
+
+[working-directory: 'api']
+revert-last-migration :
+    sqlx migrate revert
