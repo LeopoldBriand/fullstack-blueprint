@@ -1,7 +1,9 @@
+use data_model_check::CheckSchema;
 use serde::Serialize;
 use sqlx::{prelude::FromRow, types::{Uuid, chrono::{DateTime, Utc}}};
 
-#[derive(Debug, FromRow, Serialize)]
+#[derive(Debug, FromRow, Serialize, CheckSchema)]
+#[table("users")]
 pub struct User {
     pub id: Uuid,
     pub username: String,

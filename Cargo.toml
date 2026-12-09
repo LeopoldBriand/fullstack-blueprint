@@ -1,3 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["api"]
+members = ["api", "data_model_check"]
+
+[workspace.dependencies]
+data_model_check = { path = "./data_model_check" }
+sqlx = { version = "0.9.1", features = ["chrono", "postgres", "runtime-tokio", "uuid"] }
