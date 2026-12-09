@@ -1,10 +1,11 @@
 use argon2::{Algorithm, Argon2, Params, PasswordHash, PasswordVerifier, Version};
-use axum::{Json, extract::State, http::{HeaderMap, StatusCode}};
+use axum::http::{HeaderMap, StatusCode};
+use rovo::{axum::IntoApiResponse, extract::{Json, State}, rovo, schemars::JsonSchema};
 use serde::Deserialize;
 
 use crate::{data_models::user::User, middlewares::auth::{PEPPER, generate_token, hash_token}, routes::AppState};
 
-#[derive(Deserialize)]
+#[derive(Deserialize, JsonSchema)]
 pub struct LoginRequest {
     email: String,
     password: String,
@@ -31,13 +32,20 @@ impl LoginRequest {
     }
 }
 
+
+
+/// Login
+///
+/// @tag auth
+/// 
+/// @response 204 () Login successful
+/// @response 401 () Invalid credentials
+/// @response 500 () Internal error
+#[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,
     Json(payload): Json<LoginRequest>,
-) -> Result<(
-    HeaderMap,
-    StatusCode,
-), StatusCode> {
+) -> Result<impl IntoApiResponse, StatusCode> {
 
     payload.validate()?;
 

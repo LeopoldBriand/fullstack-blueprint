@@ -1,7 +1,15 @@
-use axum::{Extension, extract::State, http::{HeaderMap, StatusCode}};
+use rovo::{extract::{Extension, State}, http::{HeaderMap, StatusCode}, rovo};
 
 use crate::{middlewares::auth::AuthenticatedUser, routes::AppState};
 
+
+/// Logout
+///
+/// @tag auth
+/// 
+/// @response 204 () Logout successful
+/// @response 500 () Internal error
+#[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,
     Extension(auth): Extension<AuthenticatedUser>,

@@ -1,4 +1,4 @@
-use axum::{Json, extract::State, http::{StatusCode}};
+use rovo::{extract::{Json, State}, http::StatusCode, rovo, schemars::JsonSchema};
 use serde::Deserialize;
 use argon2::{
     Algorithm, Argon2, Params, Version, password_hash::{PasswordHasher},
@@ -6,7 +6,7 @@ use argon2::{
 
 use crate::{data_models::user::PublicUser, middlewares::auth::PEPPER, routes::AppState};
 
-#[derive(Deserialize)]
+#[derive(Deserialize, JsonSchema)]
 pub struct RegisterRequest {
     username: String,
     email: String,
@@ -39,6 +39,16 @@ impl RegisterRequest {
     }
 }
 
+
+/// Register
+///
+/// @tag auth
+/// 
+/// @response 200 () Register successful, return user
+/// @response 400 () Invalid inputs
+/// @response 409 () Invalid credentials, already exist
+/// @response 500 () Internal error
+#[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,
     Json(payload): Json<RegisterRequest>,

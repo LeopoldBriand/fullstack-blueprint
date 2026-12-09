@@ -18,3 +18,4 @@ sha2 = "0.11.3"
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["full"] }
 uuid = { version = "1.29.3", features = ["serde"] }
+rovo = { version = "0.4.20", features = ["redoc"] }

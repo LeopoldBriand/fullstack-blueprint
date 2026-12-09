@@ -1,8 +1,16 @@
-use axum::{Extension, Json, extract::State, http::StatusCode};
+use rovo::{extract::{Extension, Json, State}, http::StatusCode, rovo};
 
 use crate::{data_models::user::PublicUser, middlewares::auth::AuthenticatedUser, routes::AppState};
 
-#[axum::debug_handler]
+
+/// Get current user
+///
+/// @tag auth
+/// 
+/// @response 204 () Get user
+/// @response 401 () Not logged in
+/// @response 500 () Internal error
+#[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,
     Extension(auth): Extension<AuthenticatedUser>,

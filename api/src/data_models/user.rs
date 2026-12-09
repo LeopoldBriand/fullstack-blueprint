@@ -1,4 +1,5 @@
 use data_model_check::CheckSchema;
+use rovo::schemars::JsonSchema;
 use serde::Serialize;
 use sqlx::{prelude::FromRow, types::{Uuid, chrono::{DateTime, Utc}}};
 
@@ -13,10 +14,11 @@ pub struct User {
 }
 
 // Returned user (without password)
-#[derive(Debug, FromRow, Serialize)]
+#[derive(Debug, FromRow, Serialize, JsonSchema)]
 pub struct PublicUser {
     pub id: Uuid,
     pub username: String,
     pub email: String,
+    #[schemars(with = "String")]
     pub created_at: DateTime<Utc>,
 } 
