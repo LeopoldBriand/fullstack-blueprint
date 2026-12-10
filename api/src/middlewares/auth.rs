@@ -10,7 +10,7 @@ use base64::{
 use rand::RngExt;
 use sha2::{Digest, Sha256};
 
-use crate::{data_models::session::AuthSession, routes::AppState};
+use crate::{models::session::AuthSession, routes::AppState};
 
 pub static PEPPER: OnceLock<Option<Vec<u8>>> = OnceLock::new();
 

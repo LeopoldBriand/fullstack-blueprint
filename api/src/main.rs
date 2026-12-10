@@ -3,7 +3,8 @@ mod db;
 mod err;
 mod routes;
 mod middlewares;
-mod data_models;
+mod models;
+mod services;
 
 use std::{net::SocketAddr};
 
