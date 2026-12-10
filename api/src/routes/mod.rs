@@ -15,7 +15,8 @@ pub struct AppState {
 
 pub fn init_routes(pool: Pool<Postgres>, config: Config) -> axum::Router {
     let mut api = OpenApi::default();
-    api.info.title = "".to_string();
+    api.info.title = "API".to_string();
+    api.info.title = "Blueprint rust API".to_string();
     let app_state = AppState {
         pool,
         config
@@ -30,8 +31,11 @@ pub fn init_routes(pool: Pool<Postgres>, config: Config) -> axum::Router {
 
 /// Health check endpoint
 ///
+/// # Metadata
 /// @tag health
-/// @response 200 String Service is healthy
+/// 
+/// # Responses
+/// 200: String - Service is healthy
 #[rovo]
 async fn health_check() -> impl IntoApiResponse {
     "OK"

@@ -3,12 +3,16 @@ use rovo::{extract::{Extension, State}, http::{HeaderMap, StatusCode}, rovo};
 use crate::{middlewares::auth::AuthenticatedUser, routes::AppState};
 
 
-/// Logout
-///
-/// @tag auth
+/// Log out
 /// 
-/// @response 204 () Logout successful
-/// @response 500 () Internal error
+/// Remove the session for an authenticated user and drop cokkie
+/// 
+/// # Responses
+/// 204: () - Logout successful
+/// 500: () - Internal error
+///
+/// # Metadata
+/// @tag auth
 #[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,

@@ -34,13 +34,17 @@ impl LoginRequest {
 
 
 
-/// Login
-///
-/// @tag auth
+/// Log in
 /// 
-/// @response 204 () Login successful
-/// @response 401 () Invalid credentials
-/// @response 500 () Internal error
+/// Exchanges an email and password against a session cookie
+/// 
+/// # Responses
+/// 204: () - Login successful
+/// 401: () - Invalid credentials
+/// 500: () - Internal error
+///
+/// # Metadata
+/// @tag auth
 #[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,

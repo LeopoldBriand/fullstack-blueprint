@@ -41,13 +41,17 @@ impl RegisterRequest {
 
 
 /// Register
-///
-/// @tag auth
 /// 
-/// @response 200 () Register successful, return user
-/// @response 400 () Invalid inputs
-/// @response 409 () Invalid credentials, already exist
-/// @response 500 () Internal error
+/// Register a new user in db
+/// 
+/// # Responses
+/// 200: Json<PublicUser> - Register successful
+/// 400: () - Invalid inputs
+/// 409: () - Invalid credentials, already exist
+/// 500: () - Internal error
+///
+/// # Metadata
+/// @tag auth
 #[rovo]
 pub async fn handler(
     State(app_state): State<AppState>,
